@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+  auth-service:
+    build: ./auth-service
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/vm_mgmt
+      - JWT_SECRET=verysecret_jwt_key
+      - JWT_EXPIRES_IN=15m
+      - JWT_REFRESH_EXPIRES_IN=7d
+    ports:
+      - '3001:3001'
+  machine-service:
+    build: ./machine-service
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/vm_mgmt
+      - AUTH_SERVICE_URL=http://auth-service:3001
+    ports:
+      - '3002:3002'
+  api-gateway:
+    build: ./api-gateway
+    environment:
+      - JWT_SECRET=verysecret_jwt_key
+      - AUTH_SERVICE_URL=http://auth-service:3001
+      - MACHINE_SERVICE_URL=http://machine-service:3002
+    ports:
+      - '3000:3000'
+volumes:
+  mongo-data:

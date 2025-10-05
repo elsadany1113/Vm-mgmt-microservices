@@ -1,0 +1,16 @@
+{
+  "name": "machine-service",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "nest start",
+    "start:dev": "nest start --watch"
+  },
+  "dependencies": {
+    "@nestjs/common": "^9.0.0",
+    "@nestjs/core": "^9.0.0",
+    "@nestjs/mongoose": "^9.0.0",
+    "@nestjs/axios": "^10.0.0",
+    "mongoose": "^7.0.0",
+    "axios": "^1.0.0"
+  }
+}

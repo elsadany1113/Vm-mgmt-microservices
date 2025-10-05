@@ -1,0 +1,88 @@
+# =====================================
+# Node / NestJS
+# =====================================
+node_modules/
+dist/
+build/
+.cache/
+.tmp/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Environment
+# .env
+.env.local
+.env.*.local
+.env.development.local
+.env.production.local
+
+# Logs
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.bak
+*.orig
+*.tmp
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Docker
+docker-compose.override.yml
+*.tar
+*.img
+*.bak
+
+# PM2
+pids
+logs
+pids/*
+logs/*
+*.pm2.log
+ecosystem.config.js
+
+# MongoDB local data (if volume-mounted)
+data/
+mongo-data/
+mongodb/
+db/
+dump/
+
+# =====================================
+# Microservices specific
+# =====================================
+api-gateway/node_modules/
+auth-service/node_modules/
+machine-service/node_modules/
+
+api-gateway/dist/
+auth-service/dist/
+machine-service/dist/
+
+api-gateway/.env
+auth-service/.env
+machine-service/.env
+
+# =====================================
+# Misc
+# =====================================
+*.tgz
+*.zip
+*.rar
+*.7z
+*.bak
+*.old
+*.backup
